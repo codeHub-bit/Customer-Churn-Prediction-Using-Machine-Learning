@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: customer-churn-prediction
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python -m src.train
+    startCommand: python app.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
